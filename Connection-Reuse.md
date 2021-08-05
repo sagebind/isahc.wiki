@@ -6,6 +6,8 @@ If a response stream is dropped before it has been completely read from, then th
 
 If you are downloading a file on behalf of a user and have been requested to cancel the operation, then this is probably OK behavior. But if you are making many small API calls to a known server, then you may want to call [`consume`](https://docs.rs/isahc/*/isahc/trait.ReadResponseExt.html#method.consume) instead of dropping a response not fully read. This method will read any remaining data from the response stream and immediately discard it, and makes sure the connection can be reused for future requests. In most situations, reading a couple megabytes off a socket is usually more efficient in the long run than taking a hit on connection reuse, and opening new TCP connections can be expensive.
 
+If you are only interested in the response headers of a `GET` request and not in the response body, you can try issuing a `HEAD` request instead of a `GET` request. If the web server supports it, this avoids the need to close the connection early.
+
 Since not reading the entirety of an HTTP response can reduce performance and can be indicative of a mistake by the programmer, Isahc will emit a log message when this happens that looks like this:
 
 ```
