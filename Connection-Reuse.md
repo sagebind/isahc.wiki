@@ -20,7 +20,9 @@ If you are only interested in the response headers of a `GET` request and not in
 Since not reading the entirety of an HTTP response can reduce performance and can be indicative of a mistake by the programmer, Isahc will emit a log message when this happens that looks like this:
 
 ```
-response dropped without fully consuming the response body, which may result in sub-optimal performance
+response dropped without fully consuming the response body, connection won't be reused
+Aborting a response without fully consuming the response body can result in sub-optimal performance.
+See https://github.com/sagebind/isahc/wiki/Connection-Reuse#closing-connections-early.
 ```
 
 In HTTP/2 and newer there _is_ a mechanism to signal the server to stop sending its response, so there is no reuse penalty for terminating a response stream early.
