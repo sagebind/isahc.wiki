@@ -11,7 +11,7 @@ If you don't want connection reuse, you can disable the connection cache entirel
 
 ## Closing connections early
 
-If a response stream is dropped before it has been completely read from, then that HTTP connection will be terminated. For HTTP/1.1 this requires closing the socket connection entirely since there's no way in HTTP/1.1 to ask the server to stop sending the response body once it has already started doing so. This means that we can't put such connections in the connection cache and we lose connection reuse.
+If a response stream is dropped before it has been completely read from, then that HTTP connection will be terminated. For HTTP/1.1 this requires closing the socket connection entirely since there's no way in HTTP/1.1 to ask the server to stop sending the response body once it has already started doing so. This means that we can't put such connections in the connection cache and we lose the ability to reuse that connection.
 
 If you are downloading a file on behalf of a user and have been requested to cancel the operation, then this is probably OK behavior. But if you are making many small API calls to a known server, then you may want to call [`consume`](https://docs.rs/isahc/*/isahc/trait.ReadResponseExt.html#method.consume) instead of dropping a response not fully read. This method will read any remaining data from the response stream and immediately discard it, and makes sure the connection can be reused for future requests. In most situations, reading a couple megabytes off a socket is usually more efficient in the long run than taking a hit on connection reuse, and opening new TCP connections can be expensive.
 
