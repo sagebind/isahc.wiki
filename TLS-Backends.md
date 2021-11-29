@@ -27,3 +27,12 @@ git = "https://github.com/sagebind/isahc"
 branch = "rustls"
 features = "unstable-rustls-tls"
 ```
+
+### FAQ
+
+- Q: Will Rustls ever be the default TLS engine?
+  - There's no plan to make Rustls the default backend at this time. This may change in the future.
+- Q: Is Rustls statically linked?
+  - Yes, when using Rustls the default is for everything within Isahc to be statically linked.
+- Q: Will using Rustls make compiling Isahc for musl easier?
+  - Yep, it should! Usually OpenSSL/LibreSSL is the cause of musl difficulties, so using Rustls avoids that issue.
