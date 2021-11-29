@@ -30,6 +30,8 @@ features = "unstable-rustls-tls"
 
 ### FAQ
 
+- Q: How can I check if Rustls is being used?
+  - The [`version`](https://docs.rs/isahc/latest/isahc/fn.version.html) function returns a string summarizing how Isahc is configured, and will contain the string `rustls` if Rustls is being used.
 - Q: Will Rustls ever be the default TLS engine?
   - There's no plan to make Rustls the default backend at this time. This may change in the future.
 - Q: Is Rustls statically linked?
