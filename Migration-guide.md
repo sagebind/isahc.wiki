@@ -62,5 +62,14 @@ However, if you are satisfied with the change from native TLS to rustls, then yo
 
 There are also other new ways of configuring your TLS backend and trust stores that were not previously possible in Isahc v1. See the Isahc v2 documentation for new features.
 
+### Network interfaces
+
+The `interface` API has been redesigned to prevent mistakes and to allow specifying a network interface to bind to using multiple criteria. `isahc::config::NetworkInterface` has been removed, and split into multiple types in the `isahc::net::interface` module. Replacement should be as simple as the following:
+
+- `.interface(NetworkInterface::any())` becomes `.interface(Any)`
+- `.interface(NetworkInterface::name("eth0"))` becomes `.interface(Name("eth0"))`
+- `.interface(NetworkInterface::host("192.168.1.2"))` becomes `.interface(IpAddr::from_str("192.168.1.2")?)`
+  - Any of `std::net::IpAddr`, `std::net::Ipv4Addr`, and `std::net::Ipv6Addr` are now instead passed directly to bind to an IP address.
+
 
 [rustls]: https://github.com/rustls/rustls
