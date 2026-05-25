@@ -75,15 +75,6 @@ The `interface` API has been redesigned to prevent mistakes and to allow specify
 
 All SSL/TLS configuration is now consolidated into the new `isahc::tls::TlsConfig` struct instead of individual methods on `isahc::config::Configurable`. Additionally, each TLS option's APIs have been revamped as well. If you have any custom configuration related to TLS, see individual changes below.
 
-#### Module change
-
-All types related to TLS have been moved to the `isahc::tls` module, and generally renamed:
-
-- `isahc::config::CaCertificate` renamed to `isahc::tls::TrustStore`
-- `isahc::config::ClientCertificate` has been renamed to `isahc::tls::Identity`
-- `isahc::config::PrivateKey` to `isahc::tls::PrivateKey`
-- `isahc::config::SslOption` merged into methods on `isahc::tls::TlsConfig`
-
 #### In-memory certificates
 
 If you were previously supplying in-memory certificates for any TLS option in Isahc v1, these previously accepted types implementing `Into<Vec<u8>>` and Isahc v1 would first convert the bytes to `Vec<u8>`. Isahc v2 instead accepts types implementing `AsRef<[u8]>`, taking ownership of the bytes and referencing them as needed without copying.
